@@ -209,7 +209,7 @@ flowchart TD
   VAL -->|pass, high confidence| AUTO["Accept"]
   VAL -->|fail or low confidence| HR["Human review queue<br/>with highlighted source"]
   HR --> FB["Corrections stored<br/>as labelled data"]
-  FB -. "improves routing,<br/>prompts, eval set" .-> CL
+  FB -.->|improves routing,<br/>prompts, eval set| CL
   AUTO --> OUT["Downstream: claims system,<br/>RAG index"]
   HR --> OUT
 ```

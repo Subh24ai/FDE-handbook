@@ -159,9 +159,9 @@ With the head start, the SharePoint documents for policy Q&A were ready at kicko
 ```mermaid
 flowchart TD
     B["Blocked"] --> O["1. Owner directly: clarify, offer help<br/>(1-2 days)"]
-    O -- "still blocked" --> M["2. Owner's manager, with the owner informed<br/>(state impact and what's needed)"]
-    M -- "still blocked" --> S["3. Sponsor at the weekly sync/steering committee<br/>(in the status update's 'asks')"]
-    S -- "decision" --> R["Resolved, or plan adjusted<br/>(fallback, re-scope)"]
+    O -->|still blocked| M["2. Owner's manager, with the owner informed<br/>(state impact and what's needed)"]
+    M -->|still blocked| S["3. Sponsor at the weekly sync/steering committee<br/>(in the status update's 'asks')"]
+    S -->|decision| R["Resolved, or plan adjusted<br/>(fallback, re-scope)"]
 ```
 
 The rules: escalate *issues*, not people. Tell the person before you escalate. Bring the impact and a specific ask. Use the status update's "asks" section (Chapter 42) so escalation is routine, not dramatic.

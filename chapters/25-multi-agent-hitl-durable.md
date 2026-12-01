@@ -76,8 +76,8 @@ flowchart LR
   P --> A["AI-assisted automation<br/>workflow + AI steps"]
   A --> G["Agentic AI<br/>model chooses the steps"]
   G --> M["Multi-agent<br/>several agents collaborate"]
-  R -. "more predictable, cheaper, auditable" .- M
-  M -. "more flexible, costlier, harder to verify" .- R
+  R -.-|more predictable, cheaper, auditable| M
+  M -.-|more flexible, costlier, harder to verify| R
 ```
 
 | Level | What decides the steps | Strengths | Weaknesses | Typical fit at an insurer |

@@ -86,7 +86,7 @@ flowchart TD
     S8 --> S9["9 Cost and latency<br/>estimates and levers"]
     S9 --> S10["10 Rollout<br/>gates, canary, rollback"]
     S10 --> S11["11 Iteration<br/>feedback and failure-to-eval loop"]
-    S11 -. "new requirement or failure" .-> S2
+    S11 -.->|new requirement or failure| S2
 ```
 
 **A suggested time split for a 45-minute design interview:** about 5–8 minutes on steps 1–3 (clarify, metrics, constraints), 2–3 on data, 8–10 on the architecture and diagram, 10 on the deep dive, and 10–12 on evaluation, safety, cost and rollout, leaving a few minutes for questions. Adjust to the interviewer's cues. If they push into one area, follow them. *(This split is a working guide, not a standard.)* In a customer design review, the same steps become the sections of a design document (Appendix D).
@@ -276,7 +276,7 @@ flowchart LR
     QA --> GR
     AG --> GR
     GR --> LLM
-    GR -. "fallback" .-> SH
+    GR -.->|fallback| SH
     QA --> OBS
     AG --> OBS
 ```

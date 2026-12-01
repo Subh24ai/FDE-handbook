@@ -99,9 +99,9 @@ flowchart LR
   P4 --> P5["5 Production<br/>Can it run safely at scale?"]
   P5 --> P6["6 Adoption<br/>Do people actually use it?"]
   P6 --> P7["7 Expansion and handover<br/>What next, and who runs it?"]
-  P3 -. "fail fast" .-> X["Stop or re-scope"]
-  P4 -. "value not shown" .-> X
-  P7 -. "field feedback" .-> PR["Core product"]
+  P3 -.->|fail fast| X["Stop or re-scope"]
+  P4 -.->|value not shown| X
+  P7 -.->|field feedback| PR["Core product"]
 ```
 
 **Precision.** The table below is the reference you will come back to. For each stage it gives the question, what the FDE does, the artifacts produced, and the exit criterion. Durations are typical *ranges for an enterprise AI engagement*. They're illustrative, not measured, and vary widely by customer.

@@ -90,7 +90,7 @@ flowchart LR
     P["Private data<br/>claims, policyholder details"] --> A(("Agent"))
     U["Untrusted content<br/>hospital bill PDF"] --> A
     A --> X["External communication<br/>email, HTTP, rendered URLs"]
-    X -. "remove or restrict this leg" .-> S["Break the trifecta:<br/>internal-only recipients,<br/>no external URLs,<br/>human approval"]
+    X -.->|remove or restrict this leg| S["Break the trifecta:<br/>internal-only recipients,<br/>no external URLs,<br/>human approval"]
 ```
 
 **The design principle:** if an agent must read untrusted content *and* access private data, it must not be able to communicate externally without a deterministic check or a human in between. Break at least one leg of the triangle.
@@ -144,15 +144,15 @@ flowchart TB
     subgraph Provider["Model endpoint (private, region-bound)"]
       M["LLM"]
     end
-    C -- "boundary 1: untrusted documents" --> IN
-    W -- "boundary 1" --> AG
+    C -->|boundary 1: untrusted documents| IN
+    W -->|boundary 1| AG
     G --> RAG
     G --> AG
     IN --> AG
-    AG -- "boundary 2: prompt" --> M
-    M -- "boundary 3: model output to tools" --> T
+    AG -->|boundary 2: prompt| M
+    M -->|boundary 3: model output to tools| T
     T --> CS
-    AG -- "boundary 4: output to user" --> G
+    AG -->|boundary 4: output to user| G
     AG --> LOG
 ```
 

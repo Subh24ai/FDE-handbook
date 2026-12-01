@@ -143,10 +143,10 @@ flowchart LR
     SP --> VS
     CP --> AG
     VS --> AG
-    AG -- "minimised prompt" --> LLM
-    OCR -. "if hosted" .-> OCRV
+    AG -->|minimised prompt| LLM
+    OCR -.->|if hosted| OCRV
     AG --> LOG
-    LOG -- "triage, masked" --> EV
+    LOG -->|triage, masked| EV
     VS --> BK
     AG --> CACHE
     AG --> CP

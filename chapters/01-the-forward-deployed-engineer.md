@@ -116,7 +116,7 @@ flowchart LR
   G --> D["Workflow redesign<br/>who does what now"]
   G --> E["Trust<br/>evals, security, compliance"]
   B & C & D & E --> V["Business value<br/>measured in production"]
-  F(("FDE")) -. "closes" .-> G
+  F(("FDE")) -.->|closes| G
 ```
 
 **Precision.** Ex-Palantir FDE Anjor Kanekar, quoted in *The Pragmatic Engineer*, describes AI companies as having "a problem that the FDE is really well suited to solve": the gap "between foundational model capabilities and the application of those in enterprise use cases." Ramp's head of FDE, Leo Mehr, adds a subtler point in the same article: AI changes *what* is valuable to build, and that isn't obvious from outside the customer. Knowing what to build has become more valuable than the building itself, because AI tools have made the building cheaper.
@@ -230,9 +230,9 @@ flowchart TB
     c2["Write evidence-backed feature requests"]
     c3["Generalise one-offs into product"]
   end
-  H2 -- "what to build" --> H1
-  H1 -- "what we learned" --> H3
-  H3 -- "better platform" --> H1
+  H2 -->|what to build| H1
+  H1 -->|what we learned| H3
+  H3 -->|better platform| H1
 ```
 
 **Hat 1: Engineer.** You write and debug production code, often inside the customer's network, on their cloud account, with their security rules. Palantir's job ads describe days that range across infrastructure, networking and application debugging, architecture discussions with engineers, and meetings with customer executives. Bloomberry's analysis of 1,000 postings found that the most common responsibilities were "working directly with customers (55%)", "building and deploying AI/ML systems (37%)" and "integrating systems/APIs (32%)".

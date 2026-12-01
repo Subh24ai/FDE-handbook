@@ -129,8 +129,8 @@ flowchart TD
     A["Customer-specific need"] --> B{"Seen at 3+ customers<br/>(tagged, human-reviewed)?"}
     B -- no --> C["Keep it customer-specific:<br/>configuration or extension, not a fork;<br/>log a field note"]
     B -- yes --> D{"Same underlying problem,<br/>or just similar words?"}
-    D -- "similar words" --> C
-    D -- "same problem" --> E{"Can the product own it<br/>(roadmap, support, security)?"}
+    D -->|similar words| C
+    D -->|same problem| E{"Can the product own it<br/>(roadmap, support, security)?"}
     E -- no --> F["Shared accelerator<br/>(library/template owned by the FDE team)"]
     E -- yes --> G["Feature request with evidence;<br/>pair with product engineering"]
 ```

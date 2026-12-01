@@ -148,14 +148,14 @@ flowchart LR
 flowchart TD
     C["Customer: web chat / WhatsApp"] --> IN["Input guards: injection screening,<br/>PII minimisation, topic scope"]
     IN --> RT{"Route by intent"}
-    RT -- "general policy question" --> RAG["RAG over PUBLIC documents only<br/>(brochures, published wordings, FAQs)"]
-    RT -- "my claim / my policy" --> VER["Verify identity (OTP + policy no.)"]
+    RT -->|general policy question| RAG["RAG over PUBLIC documents only<br/>(brochures, published wordings, FAQs)"]
+    RT -->|my claim / my policy| VER["Verify identity (OTP + policy no.)"]
     VER --> TOOL["Read-only status tool<br/>(scoped to this customer)"]
-    RT -- "complaint / complex / upset" --> H["Handoff to human agent<br/>with summary"]
+    RT -->|complaint / complex / upset| H["Handoff to human agent<br/>with summary"]
     RAG --> OUT["Output guards: no outcome promises,<br/>no medical advice, groundedness"]
     TOOL --> OUT
     OUT --> C
-    OUT -- "blocked or low confidence" --> H
+    OUT -->|blocked or low confidence| H
 ```
 
 **Key decisions:**
@@ -240,7 +240,7 @@ flowchart TD
     SR --> RD["Read and extract evidence<br/>(quotes with source IDs)"]
     RD --> WR["Write sections from evidence only"]
     WR --> VF["Verify: every claim maps to a quote;<br/>quotes exist in sources; dates checked"]
-    VF -- "unsupported claims" --> WR
+    VF -->|unsupported claims| WR
     VF --> DR["Draft report with citations<br/>+ list of gaps"]
     DR --> AN["Analyst review and sign-off"]
 ```

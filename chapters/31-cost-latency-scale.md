@@ -218,8 +218,8 @@ flowchart TD
     A["Bill tripled"] --> B{"Traffic tripled?<br/>requests per day by use case"}
     B -- yes --> C["Expected growth or abuse?<br/>per tenant and user (rate limits)"]
     B -- no --> D{"Tokens per request up?<br/>input vs output, by version"}
-    D -- "input up" --> E["Prompt growth, longer history,<br/>more chunks, cache hit rate dropped<br/>(check cache_read_input_tokens)"]
-    D -- "output up" --> F["Verbosity change, max_tokens raised,<br/>reasoning effort increased"]
+    D -->|input up| E["Prompt growth, longer history,<br/>more chunks, cache hit rate dropped<br/>(check cache_read_input_tokens)"]
+    D -->|output up| F["Verbosity change, max_tokens raised,<br/>reasoning effort increased"]
     D -- no --> G{"Calls per task up?"}
     G -- yes --> H["Agent loops, retries,<br/>a new step, failing tool causing re-plans"]
     G -- no --> I["Price or model change:<br/>new model, new tokenizer,<br/>batch jobs moved to sync"]

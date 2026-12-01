@@ -88,7 +88,7 @@ flowchart TD
   C --> D["4. Trained head on frozen embeddings<br/>for classification and routing"]
   D --> E["5. Distillation<br/>big model labels, small model learns"]
   E --> F["6. Fine-tune<br/>SFT, LoRA, preference or RL"]
-  A -. "stop when evals pass" .-> S(("Ship"))
+  A -.->|stop when evals pass| S(("Ship"))
   B -.-> S
   C -.-> S
   D -.-> S

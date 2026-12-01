@@ -221,7 +221,7 @@ flowchart LR
     PI --> PR["Production<br/>rollout, cost, drills"]
     PR --> H["Handover<br/>runbooks, impact report, G4"]
     H --> F["Field to product<br/>patterns, features"]
-    F -. "next engagement starts faster" .-> D
+    F -.->|next engagement starts faster| D
 ```
 
 ## Decisions and trade-offs

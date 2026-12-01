@@ -105,9 +105,9 @@ flowchart LR
     M --> O["Output guards<br/>outcome-promise and medical checks,<br/>groundedness, format"]
     O --> A["Action guards<br/>allowlisted tools, approvals,<br/>limits (Chapter 25)"]
     A --> Y["User or system"]
-    O -- "blocked" --> F["Refusal or escalation<br/>(section 5)"]
-    I -- "blocked" --> F
-    R -- "no coverage" --> F
+    O -->|blocked| F["Refusal or escalation<br/>(section 5)"]
+    I -->|blocked| F
+    R -->|no coverage| F
 ```
 
 | Layer | What it stops | Typical techniques |
@@ -172,10 +172,10 @@ On failure, regenerate once with an instruction to stick to the sources. If it f
 ```mermaid
 flowchart TD
     T["Guardrail triggered"] --> Q{"Which rule?"}
-    Q -- "Outcome promise in draft" --> RW["Regenerate without the promise,<br/>add: 'the adjuster decides after review'"]
-    Q -- "Medical advice" --> MD["Refuse the medical part,<br/>answer the coverage part,<br/>'please ask your treating doctor'"]
-    Q -- "No documents for product" --> CV["'Arogya Senior documents aren't<br/>available yet; see the product guide'"]
-    Q -- "Ungrounded answer" --> GR["'I couldn't find this in the<br/>policy documents' + clauses found"]
+    Q -->|Outcome promise in draft| RW["Regenerate without the promise,<br/>add: 'the adjuster decides after review'"]
+    Q -->|Medical advice| MD["Refuse the medical part,<br/>answer the coverage part,<br/>'please ask your treating doctor'"]
+    Q -->|No documents for product| CV["'Arogya Senior documents aren't<br/>available yet; see the product guide'"]
+    Q -->|Ungrounded answer| GR["'I couldn't find this in the<br/>policy documents' + clauses found"]
     RW --> L["Log rule, version, trace ID (Chapter 28)"]
     MD --> L
     CV --> L

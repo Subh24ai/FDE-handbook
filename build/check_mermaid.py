@@ -1,7 +1,8 @@
 """Render every ```mermaid block in chapters/ and appendices/ with Mermaid 11 in headless Chromium; report errors.
 
 Needs: pip install playwright && playwright install chromium   (network access for the Mermaid CDN)
-Run from the repo root:  python3 build/check_mermaid.py
+Run from the repo root:  python3 build/check_mermaid.py [mermaid-version]   (default 11; test older versions too,
+because GitHub's Markdown renderer uses its own, older Mermaid)
 """
 import re
 from pathlib import Path
@@ -15,7 +16,7 @@ for f in sorted(list((ROOT / "chapters").glob("*.md")) + list((ROOT / "appendice
         diagrams.append({"file": f"{f.parent.name}/{f.name}", "line": s[:m.start()].count("\n") + 1, "code": m.group(1)})
 
 HTML = """<!doctype html><html><body><script type="module">
-import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@__VER__/dist/mermaid.esm.min.mjs";
 mermaid.initialize({startOnLoad:false, securityLevel:"strict"});
 window.checkAll = async (items) => { const out = [];
   for (let i = 0; i < items.length; i++) {
@@ -27,13 +28,15 @@ window.ready = true;
 </script></body></html>"""
 
 if __name__ == "__main__":
+    import sys
+    version = sys.argv[1] if len(sys.argv) > 1 else "11"
     with sync_playwright() as p:
         browser = p.chromium.launch(); page = browser.new_page()
-        page.set_content(HTML); page.wait_for_function("window.ready === true", timeout=60000)
+        page.set_content(HTML.replace("__VER__", version)); page.wait_for_function("window.ready === true", timeout=60000)
         results = page.evaluate("items => window.checkAll(items)", [d["code"] for d in diagrams])
         browser.close()
     errors = [(d, e) for d, e in zip(diagrams, results) if e]
-    print(f"rendered {len(diagrams)} diagrams, errors: {len(errors)}")
+    print(f"mermaid@{version}: rendered {len(diagrams)} diagrams, errors: {len(errors)}")
     for d, e in errors:
         print(f"--- {d['file']}:{d['line']}\n{e}\n")
     raise SystemExit(1 if errors else 0)

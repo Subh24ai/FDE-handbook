@@ -85,7 +85,7 @@ flowchart TD
     IN["Claim documents<br/>(portal, email)"] --> OCR["OCR + layout (Chapter 18)"]
     OCR --> EX["Extract to schema<br/>(tool-less step, Chapters 14, 30)"]
     EX --> VAL{"Validate fields<br/>confidence + business rules"}
-    VAL -- "low confidence" --> HQ["Human data-entry queue"]
+    VAL -->|low confidence| HQ["Human data-entry queue"]
     VAL -- ok --> RULES["Deterministic policy checks<br/>(waiting period, limits, co-pay)"]
     RULES --> AG["Triage agent: judgement on history,<br/>anomalies, missing documents<br/>(read-only tools via MCP, Chapter 24)"]
     AG --> DRAFT["Draft triage note + queue + reasons"]

@@ -190,7 +190,7 @@ flowchart TB
     API --> OBJ
     ORCH --> SYS
     API --> OBS
-    SEC -. "secrets, auth" .-> API
+    SEC -.->|secrets, auth| API
 ```
 
 ## 5. Choosing the stack: sensible defaults

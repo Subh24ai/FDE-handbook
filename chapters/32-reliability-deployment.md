@@ -101,7 +101,7 @@ flowchart TD
     B -- yes --> F["Fallback model / region<br/>(timeout 3 s)"]
     B -- no --> P["Primary call<br/>(timeout min(5 s, time left))"]
     P -- ok --> OK["Return; breaker resets"]
-    P -- "fail or timeout" --> C["Breaker counts failure"]
+    P -->|fail or timeout| C["Breaker counts failure"]
     C --> T{"Retries left, time left,<br/>breaker still closed?"}
     T -- yes --> W["Wait: random(0, min(2 s, 0.2 s × 2^n))"] --> P
     T -- no --> F
@@ -221,8 +221,8 @@ flowchart LR
     SH --> C1["Canary 5% (time-limited)"]
     C1 --> C2["25% → 50%"]
     C2 --> FULL["100%"]
-    C1 -- "metrics worse than control" --> RB["Roll back to previous manifest"]
-    C2 -- "metrics worse" --> RB
+    C1 -->|metrics worse than control| RB["Roll back to previous manifest"]
+    C2 -->|metrics worse| RB
     G -- fail --> FIX["Review diff, fix, or grow eval"]
 ```
 

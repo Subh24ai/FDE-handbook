@@ -87,7 +87,7 @@ flowchart TD
     R --> S1["retrieve<br/>top_k, top1_score, doc_ids"]
     R --> S2["chat qwen2.5-3b-instruct<br/>gen_ai.operation.name = chat<br/>gen_ai.request.model, temperature<br/>gen_ai.usage.input_tokens / output_tokens<br/>gen_ai.response.finish_reasons"]
     R --> S3["guardrail checks (Chapter 29)"]
-    F["feedback<br/>app.feedback.trace_id, thumbs_down"] -. "linked by trace ID" .-> R
+    F["feedback<br/>app.feedback.trace_id, thumbs_down"] -.->|linked by trace ID| R
 ```
 
 For an agent (Chapters 22–26), the tree grows: an `invoke_agent` span containing a model-call span for each step and an `execute_tool {tool name}` span for each tool call. MCP calls, A2A delegations and durable-workflow steps each become spans too. **Trace context propagation** (the W3C `traceparent` header, set automatically by OpenTelemetry's HTTP instrumentation) carries the trace ID across services, so the API gateway, the RAG service and the claims-system adapter (Chapter 09) appear in one trace.

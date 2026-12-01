@@ -209,11 +209,11 @@ flowchart LR
   OP["On-prem claims DB<br/>via VPN or ExpressRoute"]
   USERS["Staff in Teams<br/>and the claims portal"]
   APP --> PE1 & PE2 & PE3
-  APP -. "name lookups" .-> DNS
+  APP -.->|name lookups| DNS
   APP --> FW
   APP <--> OP
   USERS --> APP
-  FW -. "blocked by default" .-> NET(("Internet"))
+  FW -.->|blocked by default| NET(("Internet"))
 ```
 
 **Precision.**

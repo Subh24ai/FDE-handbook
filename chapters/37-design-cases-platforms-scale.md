@@ -163,7 +163,7 @@ flowchart LR
     TOOLS --> RESP["Response text (templated where possible)"]
     RESP --> TTS["Streaming TTS"]
     TTS --> TEL
-    NLU -- "complex / upset / unverified" --> AGT["Handoff to human agent<br/>with transcript summary"]
+    NLU -->|complex / upset / unverified| AGT["Handoff to human agent<br/>with transcript summary"]
 ```
 
 **Key decisions:**
@@ -206,7 +206,7 @@ flowchart LR
     W2 --> EXT
     EXT --> VAL["Validation + confidence"]
     VAL --> OUT["Structured store"]
-    VAL -- "low confidence / errors" --> EXQ["Exception queue<br/>(sampled human review)"]
+    VAL -->|low confidence / errors| EXQ["Exception queue<br/>(sampled human review)"]
 ```
 
 **Key decisions:**

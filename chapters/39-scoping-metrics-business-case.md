@@ -226,9 +226,9 @@ flowchart LR
     REQ["New request<br/>(e.g. 'add motor claims')"] --> LOG["Log it: who, why, value"]
     LOG --> IMP["Impact: effort, risk, timeline,<br/>metrics, commercial drivers"]
     IMP --> DEC{"Decision by the sponsor"}
-    DEC -- "swap" --> SW["Swap for something of equal size"]
-    DEC -- "add" --> CR["Change request: new dates/cost (SOW)"]
-    DEC -- "later" --> BL["Backlog for the next phase"]
+    DEC -->|swap| SW["Swap for something of equal size"]
+    DEC -->|add| CR["Change request: new dates/cost (SOW)"]
+    DEC -->|later| BL["Backlog for the next phase"]
 ```
 
 The phrase that keeps relationships intact: "Yes, and here's what it would move." Make the trade-off visible, and let the sponsor choose.

@@ -93,7 +93,7 @@ flowchart TD
     CAP --> HIRE["Getting hired<br/>landscape, portfolio, interviews, offer<br/>Ch 46-51"]
     CAP --> PLAY["Delivery playbook<br/>client brief to delivered product<br/>Ch 52"]
     SD --> PLAY
-    EV -. "the habit behind everything:<br/>measure before you claim" .-> CRAFT
+    EV -.->|the habit behind everything:<br/>measure before you claim| CRAFT
 ```
 
 ## How to use this map

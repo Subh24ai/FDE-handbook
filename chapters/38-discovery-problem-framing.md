@@ -161,11 +161,11 @@ The as-is process from the same log:
 
 ```mermaid
 flowchart LR
-    R["Claim received"] -->|"55% incomplete"| DQ["Docs requested<br/>(~4 h)"]
-    DQ -->|"median 37.5 h wait"| DR["Docs received"]
-    DR -->|"~10 h queue"| RV["Adjuster review<br/>34 min touch:<br/>read 13 / policy lookup 11 / entry 7"]
-    R -->|"45% complete, ~9.5 h queue"| RV
-    RV -->|"~4 h"| DEC["Decision"]
+    R["Claim received"] -->|55% incomplete| DQ["Docs requested<br/>(~4 h)"]
+    DQ -->|median 37.5 h wait| DR["Docs received"]
+    DR -->|~10 h queue| RV["Adjuster review<br/>34 min touch:<br/>read 13 / policy lookup 11 / entry 7"]
+    R -->|45% complete, ~9.5 h queue| RV
+    RV -->|~4 h| DEC["Decision"]
 ```
 
 > **Pause and think (1):** The sponsor's brief says "AI to read claim documents faster." Using the analysis above, write two sentences to her explaining why that alone won't shorten the time customers wait, and what would.

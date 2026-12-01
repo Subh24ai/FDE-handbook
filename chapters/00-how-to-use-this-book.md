@@ -77,8 +77,8 @@ flowchart LR
   E --> F["Pilot with real users<br/>Part IV"]
   F --> G["Production rollout<br/>Ch 32, 40"]
   G --> H["Adoption, handover, expansion<br/>Ch 40-43"]
-  H -. "field feedback" .-> I["Core product<br/>Ch 43"]
-  D -. "design reasoning" .-> J["System design<br/>Part V"]
+  H -.->|field feedback| I["Core product<br/>Ch 43"]
+  D -.->|design reasoning| J["System design<br/>Part V"]
 ```
 
 ## The four skill layers
