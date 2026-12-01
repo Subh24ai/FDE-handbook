@@ -7,3 +7,16 @@ CLAUDE.md
 PLAN.md
 STYLE.md
 PROGRESS.md
+
+# labs: models and generated outputs
+labs/models/
+labs/.venv/
+*.gguf
+*.aiff
+*.wav
+*.db
+*.sqlite
+*.duckdb
+*.jsonl
+.terraform/
+*.tfstate*
